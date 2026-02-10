@@ -3,233 +3,274 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Be My Valentine? 💘</title>
+  <title>Be My Valentine 💖</title>
+
   <style>
     :root{
-      --bg1:#ff9a9e;
-      --bg2:#fad0c4;
-      --card:#ffffffcc;
+      --pink1:#ffb6c1;
+      --pink2:#ffe4e9;
+      --card:#ffffffdd;
       --text:#2b2b2b;
-      --accent:#ff2d55;
-      --accent2:#7c3aed;
+      --accent:#ff5a7a;
     }
-    *{box-sizing:border-box}
+
+    *{ box-sizing:border-box; }
+
     body{
       margin:0;
       min-height:100vh;
       display:grid;
       place-items:center;
-      background: radial-gradient(1200px 600px at 20% 10%, #fff7, transparent 60%),
-                  linear-gradient(135deg,var(--bg1),var(--bg2));
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
       color:var(--text);
+      background: linear-gradient(135deg,var(--pink1),var(--pink2));
       overflow:hidden;
+      position:relative;
     }
+
+    /* clear romantic photo background */
+    body.photo-bg::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:url("su+z.jpg");
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      animation: fadeIn 1.5s ease forwards;
+      z-index:-2;
+    }
+
+    /* soft dark overlay for readability */
+    body.photo-bg::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.35),
+        rgba(0,0,0,0.55)
+      );
+      opacity:0;
+      animation: fadeIn 1.5s ease forwards;
+      z-index:-1;
+    }
+
+    @keyframes fadeIn{
+      to { opacity:1; }
+    }
+
     .card{
       width:min(560px, 92vw);
       background:var(--card);
-      backdrop-filter: blur(10px);
-      border:1px solid #ffffff90;
-      border-radius:24px;
-      padding:28px 22px;
-      box-shadow: 0 16px 50px #00000020;
+      backdrop-filter: blur(6px);
+      border-radius:26px;
+      padding:32px 24px;
       text-align:center;
+      box-shadow: 0 20px 60px #00000040;
       position:relative;
+      z-index:1;
     }
+
     h1{
-      margin:0 0 10px;
+     _bt margin:0 0 10px;
       font-size: clamp(28px, 4vw, 40px);
       letter-spacing:-0.02em;
     }
+
     p{
-      margin:0 0 18px;
-      font-size: 16px;
-      line-height:1.5;
-      opacity:.9;
-    }
-    .big-heart{
-      font-size:54px;
-      margin: 10px 0 16px;
-      animation: pulse 1.2s ease-in-out infinite;
-      display:inline-block;
-      filter: drop-shadow(0 10px 12px #ff2d5530);
-    }
-    @keyframes pulse{
-      0%,100%{transform: scale(1)}
-      50%{transform: scale(1.08)}
-    }
-    .btn-row{
-      display:flex;
-      justify-content:center;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-top: 10px;
-      position:relative;
-      height: 56px; /* reserve space so dodge doesn’t jump layout */
-    }
-    button{
-      border:0;
-      border-radius:14px;
-      padding:14px 18px;
+      margin:0 0 20px;
       font-size:16px;
-      cursor:pointer;
-      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
-      user-select:none;
-      position:relative;
-    }
-    button:active{transform: scale(0.98)}
-    .yes{
-      background: linear-gradient(135deg, var(--accent), #ff6b81);
-      color:white;
-      box-shadow: 0 12px 26px #ff2d5540;
-    }
-    .yes:hover{filter: brightness(1.05)}
-    .no{
-      background: white;
-      color: #333;
-      border: 1px solid #00000010;
-      box-shadow: 0 10px 22px #00000012;
-      position:absolute; /* allows dodge */
-      left: 50%;
-      transform: translateX(calc(-50% + 130px));
-    }
-    .note{
-      margin-top:18px;
-      font-size:13px;
-      opacity:.75;
+      line-height:1.6;
+      opacity:.95;
     }
 
-    /* hearts */
     .heart{
+      font-size:56px;
+      margin:12px 0 18px;
+      animation: pulse 1.4s ease-in-out infinite;
+      display:inline-block;
+    }
+
+    @keyframes pulse{
+      0%,100%{ transform:scale(1); }
+      50%{ transform:scale(1.1); }
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      position:relative;
+      height:56px;
+    }
+
+    button{
+      border:0;
+      border-radius:16px;
+      padding:14px 22px;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .1s ease, box-shadow .2s ease;
+    }
+
+    button:active{ transform:scale(0.97); }
+
+    .yes{
+      background: linear-gradient(135deg, #ff5a7a, #ff8fa3);
+      color:white;
+      box-shadow:0 14px 30px #ff5a7a55;
+    }
+
+    .no{
+      background:white;
+      border:1px solid #00000012;
       position:absolute;
-      left: var(--x);
-      top: 110%;
-      font-size: var(--s);
-      opacity: .85;
-      animation: floatUp var(--d) linear infinite;
-      filter: drop-shadow(0 10px 10px #00000015);
+      left:65%;
+      top:0;
+      box-shadow:0 12px 26px #00000020;
+    }
+
+    .note{
+      margin-top:16px;
+      font-size:13px;
+      opacity:.8;
+    }
+
+    /* floating hearts */
+    .float{
+      position:absolute;
+      font-size:18px;
+      opacity:.75;
+      animation: floatUp linear infinite;
       pointer-events:none;
     }
+
     @keyframes floatUp{
-      0%{ transform: translateY(0) rotate(0deg); }
-      100%{ transform: translateY(-135vh) rotate(360deg); }
+      from{ transform:translateY(0); }
+      to{ transform:translateY(-120vh); }
     }
 
     /* modal */
     .modal{
       position:fixed;
       inset:0;
+      background:#00000066;
       display:none;
       place-items:center;
-      background:#00000055;
-      padding:18px;
+      z-index:10;
+      padding:16px;
     }
-    .modal.open{display:grid}
+
+    .modal.open{ display:grid; }
+
     .modal-box{
-      width:min(520px, 94vw);
       background:white;
-      border-radius:22px;
-      padding:22px;
+      border-radius:24px;
+      padding:28px;
+      max-width:520px;
+      width:100%;
       text-align:center;
-      box-shadow: 0 20px 60px #00000040;
+      box-shadow:0 24px 60px #00000040;
     }
-    .modal-box h2{margin:0 0 10px; font-size:28px}
-    .modal-box p{margin:0 0 14px}
+
+    .modal-box h2{
+      margin:0 0 12px;
+      font-size:30px;
+    }
+
+    .modal-box p{
+      margin:0 0 16px;
+      font-size:16px;
+    }
+
     .close{
-      background: linear-gradient(135deg, var(--accent2), #22c55e);
+      width:100%;
+      max-width:260px;
+      background:linear-gradient(135deg,#ff5a7a,#ff8fa3);
       color:white;
-      box-shadow: 0 14px 26px #00000020;
-      width: 100%;
-      max-width: 280px;
-    }
-    .tiny{
-      font-size:12px;
-      opacity:.7;
-      margin-top:10px;
+      border-radius:16px;
+      padding:14px;
+      font-size:16px;
+      box-shadow:0 14px 30px #ff5a7a55;
     }
   </style>
 </head>
+
 <body>
 
   <div class="card">
-    <div class="big-heart">💘</div>
+    <div class="heart">💗</div>
     <h1>Will you be my Valentine?</h1>
     <p>
-      I’m honestly the luckiest person ever to have you.
-      <br/>So… what do you say? 🥺
+      Every moment with you feels special,
+      <br>
+      and I’d love to make this one official 💕
     </p>
 
-    <div class="btn-row" id="btnRow">
-      <button class="yes" id="yesBtn">Yes 💞</button>
-      <button class="no" id="noBtn">No 🙃</button>
+    <div class="buttons" id="btns">
+      <button class="yes" id="yes">Yes 💖</button>
+      <button class="no" id="no">No 🤍</button>
     </div>
 
-    <div class="note">P.S. the “No” button is kinda shy.</div>
+    <div class="note">Some answers are meant to be easy.</div>
   </div>
 
   <div class="modal" id="modal">
     <div class="modal-box">
-      <h2>YAYYYYY!!! 🎉💖</h2>
+      <h2>You said yes 🥹💘</h2>
       <p>
-        Okay perfect. It’s official.
-        <br/>I’ll see you on Valentine’s Day 😌
+        I can’t wait to spend Valentine’s Day with you.
+        <br>
+        Thank you for being my favorite person 💞
       </p>
-      <button class="close" id="closeBtn">Send me a screenshot 😘</button>
-      <div class="tiny">Made with love.</div>
+      <button class="close" id="close">Send me a screenshot 😘</button>
     </div>
   </div>
 
   <script>
-    // Floating hearts background
-    const hearts = ["💗","💖","💘","💕","❤️","💞"];
-    for (let i = 0; i < 24; i++){
-      const el = document.createElement("div");
-      el.className = "heart";
-      el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
-      el.style.setProperty("--x", Math.random()*100 + "vw");
-      el.style.setProperty("--s", (14 + Math.random()*22) + "px");
-      el.style.setProperty("--d", (6 + Math.random()*8) + "s");
-      el.style.animationDelay = (-Math.random()*10) + "s";
-      document.body.appendChild(el);
+    // floating hearts
+    const hearts = ["💗","💖","💕","💞"];
+    for(let i=0;i<20;i++){
+      const h = document.createElement("div");
+      h.className="float";
+      h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+      h.style.left=Math.random()*100+"vw";
+      h.style.top="110vh";
+      h.style.fontSize=(14+Math.random()*22)+"px";
+      h.style.animationDuration=(6+Math.random()*8)+"s";
+      h.style.animationDelay=(-Math.random()*10)+"s";
+      document.body.appendChild(h);
     }
 
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn  = document.getElementById("noBtn");
-    const btnRow = document.getElementById("btnRow");
-    const modal  = document.getElementById("modal");
-    const closeBtn = document.getElementById("closeBtn");
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const btns = document.getElementById("btns");
+    const modal = document.getElementById("modal");
+    const close = document.getElementById("close");
 
-    // Open the celebration modal
-    yesBtn.addEventListener("click", () => modal.classList.add("open"));
-    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
+    yes.addEventListener("click", () => {
+      document.body.classList.add("photo-bg");
+      modal.classList.add("open");
     });
 
-    // Make the "No" button dodge the cursor/taps
+    close.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if(e.target===modal) modal.classList.remove("open");
+    });
+
     function dodge(){
-      const rect = btnRow.getBoundingClientRect();
-      const padding = 10;
-      const maxX = rect.width - noBtn.offsetWidth - padding;
-      const maxY = rect.height - noBtn.offsetHeight - padding;
-
-      const x = Math.max(padding, Math.random() * maxX);
-      const y = Math.max(padding, Math.random() * maxY);
-
-      noBtn.style.left = x + "px";
-      noBtn.style.top  = y + "px";
-      noBtn.style.transform = "none";
+      const rect = btns.getBoundingClientRect();
+      const x = Math.random()*(rect.width-no.offsetWidth);
+      const y = Math.random()*(rect.height-no.offsetHeight);
+      no.style.left = x+"px";
+      no.style.top  = y+"px";
     }
 
-    // Start with a reasonable position
-    requestAnimationFrame(() => {
-      noBtn.style.left = (btnRow.clientWidth * 0.62) + "px";
-      noBtn.style.top = "0px";
-    });
-
-    noBtn.addEventListener("mouseenter", dodge);
-    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, {passive:false});
-    noBtn.addEventListener("click", dodge);
+    no.addEventListener("mouseenter", dodge);
+    no.addEventListener("click", dodge);
+    no.addEventListener("touchstart", e => { e.preventDefault(); dodge(); }, {passive:false});
   </script>
+
 </body>
 </html>
