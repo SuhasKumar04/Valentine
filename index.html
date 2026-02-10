@@ -7,8 +7,6 @@
 
   <style>
     :root{
-      --pink1:#ffb6c1;
-      --pink2:#ffe4e9;
       --card:#ffffffdd;
       --text:#2b2b2b;
       --accent:#ff5a7a;
@@ -23,12 +21,12 @@
       place-items:center;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
       color:var(--text);
-      background: linear-gradient(135deg,var(--pink1),var(--pink2));
+      background: linear-gradient(135deg,#ffb6c1,#ffe4e9);
       overflow:hidden;
       position:relative;
     }
 
-    /* clear romantic photo background */
+    /* clear photo background */
     body.photo-bg::before{
       content:"";
       position:fixed;
@@ -37,11 +35,11 @@
       background-size:cover;
       background-position:center;
       opacity:0;
-      animation: fadeIn 1.5s ease forwards;
+      animation: fadeIn 1.6s ease forwards;
       z-index:-2;
     }
 
-    /* soft dark overlay for readability */
+    /* soft overlay */
     body.photo-bg::after{
       content:"";
       position:fixed;
@@ -52,7 +50,7 @@
         rgba(0,0,0,0.55)
       );
       opacity:0;
-      animation: fadeIn 1.5s ease forwards;
+      animation: fadeIn 1.6s ease forwards;
       z-index:-1;
     }
 
@@ -68,28 +66,31 @@
       padding:32px 24px;
       text-align:center;
       box-shadow: 0 20px 60px #00000040;
-      position:relative;
+      transition: opacity 0.8s ease, transform 0.8s ease;
       z-index:1;
     }
 
+    .card.hide{
+      opacity:0;
+      transform: translateY(20px);
+      pointer-events:none;
+    }
+
     h1{
-     _bt margin:0 0 10px;
+      margin:0 0 10px;
       font-size: clamp(28px, 4vw, 40px);
-      letter-spacing:-0.02em;
     }
 
     p{
       margin:0 0 20px;
       font-size:16px;
       line-height:1.6;
-      opacity:.95;
     }
 
     .heart{
       font-size:56px;
       margin:12px 0 18px;
       animation: pulse 1.4s ease-in-out infinite;
-      display:inline-block;
     }
 
     @keyframes pulse{
@@ -111,10 +112,7 @@
       padding:14px 22px;
       font-size:16px;
       cursor:pointer;
-      transition: transform .1s ease, box-shadow .2s ease;
     }
-
-    button:active{ transform:scale(0.97); }
 
     .yes{
       background: linear-gradient(135deg, #ff5a7a, #ff8fa3);
@@ -179,12 +177,8 @@
       font-size:30px;
     }
 
-    .modal-box p{
-      margin:0 0 16px;
-      font-size:16px;
-    }
-
     .close{
+      margin-top:10px;
       width:100%;
       max-width:260px;
       background:linear-gradient(135deg,#ff5a7a,#ff8fa3);
@@ -199,7 +193,7 @@
 
 <body>
 
-  <div class="card">
+  <div class="card" id="card">
     <div class="heart">💗</div>
     <h1>Will you be my Valentine?</h1>
     <p>
@@ -248,10 +242,12 @@
     const btns = document.getElementById("btns");
     const modal = document.getElementById("modal");
     const close = document.getElementById("close");
+    const card = document.getElementById("card");
 
     yes.addEventListener("click", () => {
       document.body.classList.add("photo-bg");
-      modal.classList.add("open");
+      card.classList.add("hide");
+      setTimeout(() => modal.classList.add("open"), 600);
     });
 
     close.addEventListener("click", () => modal.classList.remove("open"));
@@ -274,3 +270,5 @@
 
 </body>
 </html>
+
+
